@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import bulletPoints from '../../../assets/json/bullet-points.json';
 
 @Component({
-  selector: 'app-about-me',
-  standalone: true,
-  imports: [MatIconModule],
-  templateUrl: './about-me.component.html',
-  styleUrl: './about-me.component.scss',
+    selector: 'app-about-me',
+    imports: [MatIconModule],
+    templateUrl: './about-me.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './about-me.component.scss'
 })
 export class AboutMeComponent {
   paragraphs = [

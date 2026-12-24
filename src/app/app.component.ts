@@ -1,4 +1,4 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, effect, signal, Type, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDivider } from '@angular/material/divider';
@@ -20,30 +20,30 @@ import svgIcons from '../assets/json/svg-icons.json';
 import AOS from 'aos';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    RouterOutlet,
-    MatButtonModule,
-    MatDivider,
-    MatIcon,
-    MatCheckbox,
-    MatFormField,
-    MatSelectModule,
-    MatLabel,
-    MatOption,
-    AboutMeComponent,
-    ExperiencesComponent,
-    ProjectsComponent,
-    EducationComponent,
-    ContactComponent,
-    LinksComponent,
-    SpyDirective,
-    SpyTargetDirective,
-    NgComponentOutlet,
-  ],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+    selector: 'app-root',
+    imports: [
+        RouterOutlet,
+        MatButtonModule,
+        MatDivider,
+        MatIcon,
+        MatCheckbox,
+        MatFormField,
+        MatSelectModule,
+        MatLabel,
+        MatOption,
+        AboutMeComponent,
+        ExperiencesComponent,
+        ProjectsComponent,
+        EducationComponent,
+        ContactComponent,
+        LinksComponent,
+        SpyDirective,
+        SpyTargetDirective,
+        NgComponentOutlet,
+    ],
+    templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './app.component.scss'
 })
 export class AppComponent {
   darkTheme = signal(localStorage.getItem('theme') === 'dark');
@@ -54,7 +54,7 @@ export class AppComponent {
   job = 'Frontend Developer';
   description =
     'I design and develop responsive websites, web applications, and mobile applications.';
-  sections = [
+  sections: { title: string; id: string; component: Type<unknown> }[] = [
     { title: 'about me', id: 'about-me', component: AboutMeComponent },
     {
       title: 'experiences',

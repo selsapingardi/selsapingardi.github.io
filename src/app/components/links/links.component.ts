@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -31,11 +31,11 @@ const svgIcons = [
 ];
 
 @Component({
-  selector: 'app-links',
-  standalone: true,
-  imports: [MatButtonModule, MatIconModule],
-  templateUrl: './links.component.html',
-  styleUrl: './links.component.scss',
+    selector: 'app-links',
+    imports: [MatButtonModule, MatIconModule],
+    templateUrl: './links.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './links.component.scss'
 })
 export class LinksComponent {
   links: { name: string; label: string; svg: string; href: string }[] = [];

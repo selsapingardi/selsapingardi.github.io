@@ -1,7 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 @use "sass:map";
 @use "@angular/material" as mat;
-@use "@angular/material-experimental" as matx;
 
 @import "assets/theme/palette";
 
@@ -126,7 +125,8 @@ body {
 }
 
 // Emit Angular Material core styles.
-@include mat.core();
+@include mat.elevation-classes();
+@include mat.app-background();
 
 // Base theme configuration for our M3 theme.
 $m3-base-config: (
@@ -140,10 +140,10 @@ $m3-base-config: (
 );
 
 // Our M3 light theme.
-$light-theme: matx.define-theme($m3-base-config);
+$light-theme: mat.define-theme($m3-base-config);
 
 // Our M3 dark theme.
-$dark-theme: matx.define-theme(
+$dark-theme: mat.define-theme(
   map.set($m3-base-config, color, theme-type, dark)
 );
 
@@ -163,7 +163,8 @@ html {
   @include mat.card-theme($light-theme);
   @include mat.checkbox-theme($light-theme);
   @include mat.chips-theme($light-theme);
-  @include mat.core-theme($light-theme);
+  @include mat.elevation-classes();
+  @include mat.app-background();
   @include mat.datepicker-theme($light-theme);
   @include mat.dialog-theme($light-theme);
   @include mat.divider-theme($light-theme);
@@ -212,7 +213,8 @@ html {
   @include mat.card-color($dark-theme);
   @include mat.checkbox-color($dark-theme);
   @include mat.chips-color($dark-theme);
-  @include mat.core-color($dark-theme);
+  @include mat.elevation-classes();
+  @include mat.app-background();
   @include mat.datepicker-color($dark-theme);
   @include mat.dialog-color($dark-theme);
   @include mat.divider-color($dark-theme);
@@ -247,7 +249,7 @@ html {
 
 // Emit density styles for each scale.
 @each $scale in (maximum, 0, -1, -2, -3, -4, minimum) {
-  $scale-theme: matx.define-theme(
+  $scale-theme: mat.define-theme(
     map.set($m3-base-config, density, scale, $scale)
   );
 
@@ -260,7 +262,8 @@ html {
     @include mat.card-density($scale-theme);
     @include mat.checkbox-density($scale-theme);
     @include mat.chips-density($scale-theme);
-    @include mat.core-density($scale-theme);
+    @include mat.elevation-classes();
+    @include mat.app-background();
     @include mat.datepicker-density($scale-theme);
     @include mat.dialog-density($scale-theme);
     @include mat.divider-density($scale-theme);

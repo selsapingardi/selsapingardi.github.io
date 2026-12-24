@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import {
   MAT_SNACK_BAR_DEFAULT_OPTIONS,
@@ -7,20 +7,20 @@ import {
 } from '@angular/material/snack-bar';
 
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [MatIconModule, MatSnackBarModule],
-  providers: [
-    {
-      provide: MAT_SNACK_BAR_DEFAULT_OPTIONS,
-      useValue: {
-        horizontalPosition: 'end',
-        verticalPosition: 'bottom',
-      },
-    },
-  ],
-  templateUrl: './contact.component.html',
-  styleUrl: './contact.component.scss',
+    selector: 'app-contact',
+    imports: [MatIconModule, MatSnackBarModule],
+    providers: [
+        {
+            provide: MAT_SNACK_BAR_DEFAULT_OPTIONS,
+            useValue: {
+                horizontalPosition: 'end',
+                verticalPosition: 'bottom',
+            },
+        },
+    ],
+    templateUrl: './contact.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './contact.component.scss'
 })
 export class ContactComponent {
   navigator = window.navigator;
