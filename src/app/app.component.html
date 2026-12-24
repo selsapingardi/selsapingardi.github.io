@@ -16,9 +16,8 @@
             @for(section of sections; track $index) {
             <li
               class="uppercase py-2 flex align-items-center cursor-pointer"
+              [class.active]="currentSection() === section.id"
               (click)="scroll(section.id)"
-              spy
-              [spyTargetId]="section.id"
             >
               {{ section.title }}
             </li>
@@ -49,7 +48,7 @@
     <main class="py-6 lg:w-6 lg:px-6 flex flex-column gap-7">
       @for (section of sections; track $index) {
       <ng-container>
-        <div [id]="section.id" spyTarget [spyTargetId]="section.id">
+        <div [id]="section.id">
           <ng-container [ngComponentOutlet]="section.component"></ng-container>
         </div>
       </ng-container>
